@@ -2,6 +2,12 @@
 
 **End-to-end machine learning and MLOps portfolio project** · v0.1.0
 
+[![PredictOps CI](https://github.com/PushpaSamunuru/PredictOps-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/PushpaSamunuru/PredictOps-AI/actions/workflows/ci.yml)
+
+**Live demo:** [Dashboard](https://predictops-ai-hyiv.onrender.com) · [API documentation](https://predictops-ai-hyiv.onrender.com/docs) · [Health check](https://predictops-ai-hyiv.onrender.com/health)
+
+Hosted on Render's free plan. The initial deploy was verified on December 30, 2026: dashboard, health, model metadata, prediction, outcome feedback, feature drift (5 alerts), and concept drift endpoints all returned HTTP 200. Cold starts are possible.
+
 PredictOps AI estimates equipment failure risk from synthetic sensor telemetry, compares model candidates, records experiment results in MLflow, serves a versioned model through FastAPI, and monitors distribution shift and outcome-based performance.
 
 > **Demonstration, not an industrial safety system.** All telemetry and failure outcomes are generated locally. The score is a model output, not a calibrated probability of real equipment failure. Neither the model nor the decision threshold is validated on real machines.
@@ -145,7 +151,7 @@ docker build -t predictops-ai .
 docker run --rm -p 8000:8000 predictops-ai
 ```
 
-A Render Blueprint (`render.yaml`) and a GitHub Actions workflow are included for subsequent deployment and CI. These hosted configurations have not been executed. The runtime installs only serving requirements; MLflow runs in the training environment. For public deployment, use generated data only, add authentication, rate limiting and persistent storage, and do not expose a training or MLflow control plane publicly. Public demo mode (`PREDICTOPS_PUBLIC_DEMO=1`) applies a shared limit of 60 POST requests per minute, a Content-Length guard and retention of the latest 8,000 recorded events. It remains unauthenticated and the local SQLite store is ephemeral on the free host. Use simulated readings only; public demo requests and aggregate monitoring share a single store. These lightweight limits are not production security controls.
+A Render Blueprint (`render.yaml`) and a GitHub Actions workflow are included for subsequent deployment and CI. GitHub Actions completed successfully; the application was deployed using Render's web service settings and the public API was smoke-tested. The separate Docker and Blueprint deployment paths have not been executed. The runtime installs only serving requirements; MLflow runs in the training environment. For public deployment, use generated data only, add authentication, rate limiting and persistent storage, and do not expose a training or MLflow control plane publicly. Public demo mode (`PREDICTOPS_PUBLIC_DEMO=1`) applies a shared limit of 60 POST requests per minute, a Content-Length guard and retention of the latest 8,000 recorded events. It remains unauthenticated and the local SQLite store is ephemeral on the free host. Use simulated readings only; public demo requests and aggregate monitoring share a single store. These lightweight limits are not production security controls.
 
 ## Project structure
 
@@ -176,7 +182,7 @@ requirements-train.txt
 
 ## Next milestones
 
-1. Publish a source repository and execute CI.
-2. Deploy the demo with protected or appropriately limited endpoints.
-3. Add an authentic licensed maintenance dataset, stronger evaluation including temporal splits, probability calibration, and cost-sensitive threshold evaluation.
-4. Implement MLflow model registry promotion, a monitored retraining workflow with approval gates, rollback and production-grade telemetry.
+- [x] Publish source repository and execute CI.
+- [x] Deploy and verify the public demonstration on a free Render service.
+- [ ] Add an authentic licensed maintenance dataset, temporal-split evaluation, probability calibration, and cost-sensitive threshold selection.
+- [ ] Implement MLflow model registry promotion, monitored retraining with approval gates, rollback, and production-grade telemetry.
