@@ -1,0 +1,184 @@
+{
+  "nominal": {
+    "source": "nominal",
+    "generated": 500,
+    "window": 500,
+    "sample_count": 500,
+    "labeled_count": 500,
+    "label_coverage": 1.0,
+    "alert_count": 0,
+    "drift": [
+      {
+        "feature": "temperature_c",
+        "psi": 0.01016519867118131,
+        "status": "stable"
+      },
+      {
+        "feature": "vibration_mm_s",
+        "psi": 0.029680696839582067,
+        "status": "stable"
+      },
+      {
+        "feature": "pressure_bar",
+        "psi": 0.032528562819209676,
+        "status": "stable"
+      },
+      {
+        "feature": "rpm",
+        "psi": 0.010231290457954336,
+        "status": "stable"
+      },
+      {
+        "feature": "load_pct",
+        "psi": 0.03293102401191502,
+        "status": "stable"
+      },
+      {
+        "feature": "operating_hours",
+        "psi": 0.021685362143403022,
+        "status": "stable"
+      },
+      {
+        "feature": "days_since_service",
+        "psi": 0.013297657667047873,
+        "status": "stable"
+      }
+    ],
+    "performance": {
+      "accuracy": 0.912,
+      "precision": 0.6739130434782609,
+      "recall": 0.5166666666666667,
+      "f1": 0.5849056603773585,
+      "roc_auc": 0.9005681818181818,
+      "average_precision": 0.6660696702339101
+    },
+    "mean_latency_ms": 0.014303489999974772,
+    "positive_prediction_rate": 0.092,
+    "warnings": [],
+    "min_samples": 30,
+    "min_labels": 30
+  },
+  "drift": {
+    "source": "drift",
+    "generated": 500,
+    "window": 500,
+    "sample_count": 500,
+    "labeled_count": 500,
+    "label_coverage": 1.0,
+    "alert_count": 5,
+    "drift": [
+      {
+        "feature": "temperature_c",
+        "psi": 2.6792285964905957,
+        "status": "alert"
+      },
+      {
+        "feature": "vibration_mm_s",
+        "psi": 0.6869713306418246,
+        "status": "alert"
+      },
+      {
+        "feature": "pressure_bar",
+        "psi": 0.8987076296453097,
+        "status": "alert"
+      },
+      {
+        "feature": "rpm",
+        "psi": 1.0045598495093457,
+        "status": "alert"
+      },
+      {
+        "feature": "load_pct",
+        "psi": 1.3731337679371272,
+        "status": "alert"
+      },
+      {
+        "feature": "operating_hours",
+        "psi": 0.021685362143403022,
+        "status": "stable"
+      },
+      {
+        "feature": "days_since_service",
+        "psi": 0.013297657667047873,
+        "status": "stable"
+      }
+    ],
+    "performance": {
+      "accuracy": 0.782,
+      "precision": 0.7384615384615385,
+      "recall": 0.8240343347639485,
+      "f1": 0.7789046653144016,
+      "roc_auc": 0.8732539261545386,
+      "average_precision": 0.8736167922219041
+    },
+    "mean_latency_ms": 0.01192708399980802,
+    "positive_prediction_rate": 0.52,
+    "warnings": [
+      "Feature drift detected. Review the incoming distribution."
+    ],
+    "min_samples": 30,
+    "min_labels": 30
+  },
+  "concept": {
+    "source": "concept",
+    "generated": 500,
+    "window": 500,
+    "sample_count": 500,
+    "labeled_count": 500,
+    "label_coverage": 1.0,
+    "alert_count": 0,
+    "drift": [
+      {
+        "feature": "temperature_c",
+        "psi": 0.01016519867118131,
+        "status": "stable"
+      },
+      {
+        "feature": "vibration_mm_s",
+        "psi": 0.029680696839582067,
+        "status": "stable"
+      },
+      {
+        "feature": "pressure_bar",
+        "psi": 0.032528562819209676,
+        "status": "stable"
+      },
+      {
+        "feature": "rpm",
+        "psi": 0.010231290457954336,
+        "status": "stable"
+      },
+      {
+        "feature": "load_pct",
+        "psi": 0.03293102401191502,
+        "status": "stable"
+      },
+      {
+        "feature": "operating_hours",
+        "psi": 0.021685362143403022,
+        "status": "stable"
+      },
+      {
+        "feature": "days_since_service",
+        "psi": 0.013297657667047873,
+        "status": "stable"
+      }
+    ],
+    "performance": {
+      "accuracy": 0.69,
+      "precision": 0.21739130434782608,
+      "recall": 0.07751937984496124,
+      "f1": 0.11428571428571428,
+      "roc_auc": 0.4909003531206252,
+      "average_precision": 0.26214911074717717
+    },
+    "mean_latency_ms": 0.009653449999859731,
+    "positive_prediction_rate": 0.092,
+    "warnings": [
+      "f1 decreased by at least 0.10 from the held-out reference.",
+      "average_precision decreased by at least 0.10 from the held-out reference."
+    ],
+    "min_samples": 30,
+    "min_labels": 30
+  }
+}

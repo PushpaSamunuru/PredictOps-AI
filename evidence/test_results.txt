@@ -1,0 +1,35 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_batch (test_predictops.APITests.test_batch) ... ok
+test_batch_limit (test_predictops.APITests.test_batch_limit) ... ok
+test_concept_drift (test_predictops.APITests.test_concept_drift) ... ok
+test_feature_drift (test_predictops.APITests.test_feature_drift) ... ok
+test_feedback (test_predictops.APITests.test_feedback) ... ok
+test_feedback_duplicate (test_predictops.APITests.test_feedback_duplicate) ... ok
+test_feedback_unknown (test_predictops.APITests.test_feedback_unknown) ... ok
+test_health (test_predictops.APITests.test_health) ... ok
+test_high_risk (test_predictops.APITests.test_high_risk) ... ok
+test_home (test_predictops.APITests.test_home) ... ok
+test_insufficient_monitor (test_predictops.APITests.test_insufficient_monitor) ... ok
+test_invalid_window (test_predictops.APITests.test_invalid_window) ... ok
+test_isolated_monitoring (test_predictops.APITests.test_isolated_monitoring) ... ok
+test_model_manifest (test_predictops.APITests.test_model_manifest) ... ok
+test_nominal (test_predictops.APITests.test_nominal) ... ok
+test_predict_bounds (test_predictops.APITests.test_predict_bounds) ... ok
+test_reject_extra (test_predictops.APITests.test_reject_extra) ... ok
+test_reject_invalid (test_predictops.APITests.test_reject_invalid) ... ok
+test_reject_missing (test_predictops.APITests.test_reject_missing) ... ok
+test_features (test_predictops.DataTests.test_features) ... ok
+test_input_not_mutated (test_predictops.DataTests.test_input_not_mutated) ... ok
+test_psi_reference (test_predictops.DataTests.test_psi_reference) ... ok
+test_psi_shift (test_predictops.DataTests.test_psi_shift) ... ok
+test_reproducible (test_predictops.DataTests.test_reproducible) ... ok
+test_training_manifest (test_predictops.DataTests.test_training_manifest) ... ok
+test_bounded_event_history (test_public_demo.PublicDemoTests.test_bounded_event_history) ... ok
+test_request_size_limit (test_public_demo.PublicDemoTests.test_request_size_limit) ... ok
+test_write_rate_limit (test_public_demo.PublicDemoTests.test_write_rate_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.097s
+
+OK

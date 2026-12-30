@@ -1,0 +1,107 @@
+{
+  "mlflow_version": "3.19.0",
+  "experiment_name": "PredictOps AI - predictive maintenance",
+  "runs": [
+    {
+      "run_id": "04be12bf786c4fa0adff694e384f3bc4",
+      "run_name": "champion-held-out-evaluation",
+      "status": "FINISHED",
+      "metrics": {
+        "test_accuracy": 0.8916666666666667,
+        "test_precision": 0.5571428571428572,
+        "test_recall": 0.5342465753424658,
+        "test_f1": 0.5454545454545454,
+        "test_roc_auc": 0.873775051337371,
+        "test_average_precision": 0.6113521819934159
+      },
+      "params": {
+        "winner": "Logistic regression",
+        "seed": "42",
+        "dataset_rows": "6000",
+        "decision_threshold": "0.7899999999999999",
+        "model_id": "0e9c108827fd05d7"
+      },
+      "artifacts": [
+        "model.joblib",
+        "training_report.json"
+      ]
+    },
+    {
+      "run_id": "ecb18f5e0195468393088f5e605a4c05",
+      "run_name": "Histogram gradient boosting",
+      "status": "FINISHED",
+      "metrics": {
+        "cv_average_precision": 0.5526102696365652,
+        "validation_average_precision": 0.5999188255690442,
+        "train_seconds": 7.727
+      },
+      "params": {
+        "model": "Histogram gradient boosting",
+        "seed": "42",
+        "folds": "4",
+        "model__max_leaf_nodes": "7",
+        "model__max_iter": "80",
+        "model__learning_rate": "0.1",
+        "model__l2_regularization": "3"
+      },
+      "artifacts": [
+        "hyperparameter_trials.json"
+      ]
+    },
+    {
+      "run_id": "1dd68b0ec6d64650b53d912bc3dba610",
+      "run_name": "Random forest",
+      "status": "FINISHED",
+      "metrics": {
+        "cv_average_precision": 0.5460767673235549,
+        "validation_average_precision": 0.6014644868889456,
+        "train_seconds": 39.506
+      },
+      "params": {
+        "model": "Random forest",
+        "seed": "42",
+        "folds": "4",
+        "model__n_estimators": "150",
+        "model__min_samples_leaf": "3",
+        "model__max_depth": "None",
+        "model__class_weight": "None"
+      },
+      "artifacts": [
+        "hyperparameter_trials.json"
+      ]
+    },
+    {
+      "run_id": "bf3fe5bb4f03498e97478ce133a91665",
+      "run_name": "Logistic regression",
+      "status": "FINISHED",
+      "metrics": {
+        "cv_average_precision": 0.5873305089511711,
+        "validation_average_precision": 0.6370696602158177,
+        "train_seconds": 0.728
+      },
+      "params": {
+        "model": "Logistic regression",
+        "seed": "42",
+        "folds": "4",
+        "model__class_weight": "balanced",
+        "model__C": "0.1"
+      },
+      "artifacts": [
+        "hyperparameter_trials.json"
+      ]
+    },
+    {
+      "run_id": "5a3bc7b8028841b7a42902f0625d27d5",
+      "run_name": "baseline-prior",
+      "status": "FINISHED",
+      "metrics": {
+        "validation_average_precision": 0.12166666666666667
+      },
+      "params": {
+        "model": "DummyClassifier",
+        "seed": "42"
+      },
+      "artifacts": []
+    }
+  ]
+}

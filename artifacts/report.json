@@ -1,0 +1,491 @@
+{
+  "project_version": "0.1.0",
+  "created_at": "2026-12-30T16:31:02.507553+00:00",
+  "model_id": "0e9c108827fd05d7",
+  "model_sha256": "0e9c108827fd05d7974b602f4b1d6c5d801c418c71927b37d97ce11e03ec95c0",
+  "sklearn_version": "1.8.0",
+  "data_source": "synthetic equipment telemetry",
+  "seed": 42,
+  "dataset_rows": 6000,
+  "train_rows": 3600,
+  "validation_rows": 1200,
+  "test_rows": 1200,
+  "train_prevalence": 0.1213888888888889,
+  "test_prevalence": 0.12166666666666667,
+  "features": [
+    "temperature_c",
+    "vibration_mm_s",
+    "pressure_bar",
+    "rpm",
+    "load_pct",
+    "operating_hours",
+    "days_since_service"
+  ],
+  "engineered_features": [
+    "thermal_load",
+    "vibration_load",
+    "wear_since_service",
+    "pressure_deviation"
+  ],
+  "winner": "Logistic regression",
+  "selection_metric": "four-fold training CV average precision",
+  "threshold": 0.7899999999999999,
+  "threshold_selection": "maximum F1 on validation only",
+  "baseline_validation_average_precision": 0.12166666666666667,
+  "experiments": [
+    {
+      "model": "Logistic regression",
+      "cv_average_precision": 0.5873305089511711,
+      "validation_average_precision": 0.6370696602158177,
+      "best_params": {
+        "model__class_weight": "balanced",
+        "model__C": 0.1
+      },
+      "train_seconds": 0.728,
+      "trials": [
+        {
+          "params": {
+            "model__class_weight": null,
+            "model__C": 0.01
+          },
+          "mean_cv_average_precision": 0.5766678531421783,
+          "std_cv_average_precision": 0.052984175877266795
+        },
+        {
+          "params": {
+            "model__class_weight": "balanced",
+            "model__C": 0.01
+          },
+          "mean_cv_average_precision": 0.5803256728497466,
+          "std_cv_average_precision": 0.05434993272724532
+        },
+        {
+          "params": {
+            "model__class_weight": "balanced",
+            "model__C": 0.1
+          },
+          "mean_cv_average_precision": 0.5873305089511711,
+          "std_cv_average_precision": 0.05123663057801557
+        },
+        {
+          "params": {
+            "model__class_weight": null,
+            "model__C": 30
+          },
+          "mean_cv_average_precision": 0.586478899447606,
+          "std_cv_average_precision": 0.046374897053423014
+        },
+        {
+          "params": {
+            "model__class_weight": "balanced",
+            "model__C": 10
+          },
+          "mean_cv_average_precision": 0.5846269952153118,
+          "std_cv_average_precision": 0.04720875081435825
+        },
+        {
+          "params": {
+            "model__class_weight": "balanced",
+            "model__C": 5
+          },
+          "mean_cv_average_precision": 0.5842289866163142,
+          "std_cv_average_precision": 0.04801196168919703
+        },
+        {
+          "params": {
+            "model__class_weight": null,
+            "model__C": 1
+          },
+          "mean_cv_average_precision": 0.5868210253478598,
+          "std_cv_average_precision": 0.04789580730282596
+        },
+        {
+          "params": {
+            "model__class_weight": "balanced",
+            "model__C": 1
+          },
+          "mean_cv_average_precision": 0.5849153872119924,
+          "std_cv_average_precision": 0.047989812439494114
+        }
+      ],
+      "mlflow_run_id": "bf3fe5bb4f03498e97478ce133a91665"
+    },
+    {
+      "model": "Random forest",
+      "cv_average_precision": 0.5460767673235549,
+      "validation_average_precision": 0.6014644868889456,
+      "best_params": {
+        "model__n_estimators": 150,
+        "model__min_samples_leaf": 3,
+        "model__max_depth": null,
+        "model__class_weight": null
+      },
+      "train_seconds": 39.506,
+      "trials": [
+        {
+          "params": {
+            "model__n_estimators": 150,
+            "model__min_samples_leaf": 8,
+            "model__max_depth": 4,
+            "model__class_weight": "balanced_subsample"
+          },
+          "mean_cv_average_precision": 0.5352649731035419,
+          "std_cv_average_precision": 0.045302297214152125
+        },
+        {
+          "params": {
+            "model__n_estimators": 100,
+            "model__min_samples_leaf": 15,
+            "model__max_depth": 12,
+            "model__class_weight": "balanced_subsample"
+          },
+          "mean_cv_average_precision": 0.5429065406363148,
+          "std_cv_average_precision": 0.04318430840143685
+        },
+        {
+          "params": {
+            "model__n_estimators": 100,
+            "model__min_samples_leaf": 8,
+            "model__max_depth": 4,
+            "model__class_weight": "balanced_subsample"
+          },
+          "mean_cv_average_precision": 0.5386834108722186,
+          "std_cv_average_precision": 0.04128212924506013
+        },
+        {
+          "params": {
+            "model__n_estimators": 150,
+            "model__min_samples_leaf": 3,
+            "model__max_depth": null,
+            "model__class_weight": "balanced_subsample"
+          },
+          "mean_cv_average_precision": 0.5221996493679013,
+          "std_cv_average_precision": 0.04504294096096658
+        },
+        {
+          "params": {
+            "model__n_estimators": 100,
+            "model__min_samples_leaf": 3,
+            "model__max_depth": 4,
+            "model__class_weight": "balanced_subsample"
+          },
+          "mean_cv_average_precision": 0.5380428076768584,
+          "std_cv_average_precision": 0.04392512730678963
+        },
+        {
+          "params": {
+            "model__n_estimators": 150,
+            "model__min_samples_leaf": 3,
+            "model__max_depth": 12,
+            "model__class_weight": "balanced_subsample"
+          },
+          "mean_cv_average_precision": 0.5262783631214769,
+          "std_cv_average_precision": 0.03773142691040727
+        },
+        {
+          "params": {
+            "model__n_estimators": 100,
+            "model__min_samples_leaf": 3,
+            "model__max_depth": 12,
+            "model__class_weight": null
+          },
+          "mean_cv_average_precision": 0.5411589312105741,
+          "std_cv_average_precision": 0.04857871077805591
+        },
+        {
+          "params": {
+            "model__n_estimators": 150,
+            "model__min_samples_leaf": 3,
+            "model__max_depth": null,
+            "model__class_weight": null
+          },
+          "mean_cv_average_precision": 0.5460767673235549,
+          "std_cv_average_precision": 0.04225630978607874
+        }
+      ],
+      "mlflow_run_id": "1dd68b0ec6d64650b53d912bc3dba610"
+    },
+    {
+      "model": "Histogram gradient boosting",
+      "cv_average_precision": 0.5526102696365652,
+      "validation_average_precision": 0.5999188255690442,
+      "best_params": {
+        "model__max_leaf_nodes": 7,
+        "model__max_iter": 80,
+        "model__learning_rate": 0.1,
+        "model__l2_regularization": 3
+      },
+      "train_seconds": 7.727,
+      "trials": [
+        {
+          "params": {
+            "model__max_leaf_nodes": 15,
+            "model__max_iter": 80,
+            "model__learning_rate": 0.03,
+            "model__l2_regularization": 1
+          },
+          "mean_cv_average_precision": 0.5355891179877752,
+          "std_cv_average_precision": 0.04437722370885725
+        },
+        {
+          "params": {
+            "model__max_leaf_nodes": 15,
+            "model__max_iter": 80,
+            "model__learning_rate": 0.1,
+            "model__l2_regularization": 3
+          },
+          "mean_cv_average_precision": 0.5231245088128699,
+          "std_cv_average_precision": 0.03953887773889272
+        },
+        {
+          "params": {
+            "model__max_leaf_nodes": 7,
+            "model__max_iter": 80,
+            "model__learning_rate": 0.1,
+            "model__l2_regularization": 3
+          },
+          "mean_cv_average_precision": 0.5526102696365652,
+          "std_cv_average_precision": 0.04848814824979379
+        },
+        {
+          "params": {
+            "model__max_leaf_nodes": 7,
+            "model__max_iter": 80,
+            "model__learning_rate": 0.1,
+            "model__l2_regularization": 0
+          },
+          "mean_cv_average_precision": 0.5427558208381525,
+          "std_cv_average_precision": 0.03977730017300465
+        },
+        {
+          "params": {
+            "model__max_leaf_nodes": 31,
+            "model__max_iter": 80,
+            "model__learning_rate": 0.06,
+            "model__l2_regularization": 3
+          },
+          "mean_cv_average_precision": 0.530461559416177,
+          "std_cv_average_precision": 0.03781485517412653
+        },
+        {
+          "params": {
+            "model__max_leaf_nodes": 31,
+            "model__max_iter": 150,
+            "model__learning_rate": 0.03,
+            "model__l2_regularization": 0
+          },
+          "mean_cv_average_precision": 0.5090615827779171,
+          "std_cv_average_precision": 0.044227906871529644
+        },
+        {
+          "params": {
+            "model__max_leaf_nodes": 31,
+            "model__max_iter": 150,
+            "model__learning_rate": 0.1,
+            "model__l2_regularization": 0
+          },
+          "mean_cv_average_precision": 0.4957984673801389,
+          "std_cv_average_precision": 0.029663462908935474
+        },
+        {
+          "params": {
+            "model__max_leaf_nodes": 15,
+            "model__max_iter": 150,
+            "model__learning_rate": 0.1,
+            "model__l2_regularization": 3
+          },
+          "mean_cv_average_precision": 0.511838662131843,
+          "std_cv_average_precision": 0.04003544600908543
+        }
+      ],
+      "mlflow_run_id": "ecb18f5e0195468393088f5e605a4c05"
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.8916666666666667,
+    "precision": 0.5571428571428572,
+    "recall": 0.5342465753424658,
+    "f1": 0.5454545454545454,
+    "roc_auc": 0.873775051337371,
+    "average_precision": 0.6113521819934159
+  },
+  "reference_profile": {
+    "temperature_c": {
+      "cuts": [
+        54.730700974470956,
+        59.915471137696635,
+        63.781074261479006,
+        67.04792077016945,
+        69.94165823815322,
+        73.024268430696,
+        76.42218716624167,
+        80.28530628217035,
+        85.67783712061842
+      ],
+      "counts": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ]
+    },
+    "vibration_mm_s": {
+      "cuts": [
+        1.9871761797517706,
+        2.4237561347012844,
+        2.8271278183184974,
+        3.2046285118893834,
+        3.5694926735990222,
+        4.0191975252876215,
+        4.654615040156311,
+        5.428530212814587,
+        6.916721913173892
+      ],
+      "counts": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ]
+    },
+    "pressure_bar": {
+      "cuts": [
+        5.126343354920906,
+        5.406059284671716,
+        5.603424208673872,
+        5.782263141600338,
+        5.948008010501139,
+        6.113020157077874,
+        6.291628113790771,
+        6.511111634869716,
+        6.805901433719632
+      ],
+      "counts": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ]
+    },
+    "rpm": {
+      "cuts": [
+        1625.7619930070277,
+        1781.9062649882621,
+        1906.91695298659,
+        2015.220734340642,
+        2104.933865310474,
+        2195.8050925002003,
+        2295.779631811387,
+        2422.747928723792,
+        2579.990957601937
+      ],
+      "counts": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ]
+    },
+    "load_pct": {
+      "cuts": [
+        45.48118928686604,
+        52.09538245577101,
+        56.530224051217026,
+        60.4693772506987,
+        64.16027711533485,
+        67.70218495164701,
+        71.11554531162685,
+        75.2806813665564,
+        81.96057316445521
+      ],
+      "counts": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ]
+    },
+    "operating_hours": {
+      "cuts": [
+        2080.9535880113067,
+        3130.1564114773073,
+        3988.1470998109035,
+        4868.068857316479,
+        5817.597762171536,
+        6830.242303745217,
+        8257.452811546824,
+        10122.52185826929,
+        13051.825195860127
+      ],
+      "counts": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ]
+    },
+    "days_since_service": {
+      "cuts": [
+        26.754378437656577,
+        39.63360769521739,
+        51.950508326715926,
+        63.79427420914878,
+        76.23870845817203,
+        89.32191343147831,
+        104.51054800655821,
+        125.86762974141676,
+        157.30431404435842
+      ],
+      "counts": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360,
+        360
+      ]
+    }
+  },
+  "tracking_enabled": true,
+  "champion_run_id": "04be12bf786c4fa0adff694e384f3bc4"
+}
